@@ -1,4 +1,149 @@
-# การใช้งานโปรแกรมกรอกฟอร์มอัตโนมัติ
+# โปรแกรมกรอกฟอร์มอัตโนมัติ Google Forms
+
+โปรแกรม Web Scraper ที่ช่วยกรอกฟอร์ม Google Forms อัตโนมัติโดยอ่านข้อมูลจาก Google Sheets
+
+## 📋 ความต้องการของระบบ
+
+### Software ที่ต้องติดตั้ง:
+- **Python 3.8+** - [ดาวน์โหลด](https://www.python.org/downloads/)
+- **Google Chrome Browser** - [ดาวน์โหลด](https://www.google.com/chrome/)
+- **Git** (ถ้าต้องการ clone repository) - [ดาวน์โหลด](https://git-scm.com/)
+
+### Operating System ที่รองรับ:
+- ✅ Windows 10/11
+- ✅ macOS 10.14+
+- ✅ Ubuntu 18.04+
+
+## 🚀 การติดตั้งโปรแกรม
+
+### วิธีที่ 1: Clone จาก GitHub
+```bash
+# Clone repository
+git clone https://github.com/jackpatcher/pythonFillGform.git
+cd pythonFillGform
+
+# สร้าง virtual environment
+python -m venv .venv
+
+# เปิดใช้งาน virtual environment
+# สำหรับ Windows:
+.venv\Scripts\activate
+# สำหรับ Mac/Linux:
+source .venv/bin/activate
+
+# ติดตั้ง dependencies
+pip install -r requirements.txt
+```
+
+### วิธีที่ 2: ดาวน์โหลดไฟล์โดยตรง
+1. ดาวน์โหลดไฟล์ `fillform.py` และ `requirements.txt`
+2. วางไฟล์ในโฟลเดอร์เดียวกัน
+3. เปิด Terminal/Command Prompt ที่โฟลเดอร์นั้น
+4. รันคำสั่ง:
+```bash
+# สร้าง virtual environment
+python -m venv .venv
+
+# เปิดใช้งาน virtual environment
+# สำหรับ Windows:
+.venv\Scripts\activate
+# สำหรับ Mac/Linux:
+source .venv/bin/activate
+
+# ติดตั้ง dependencies
+pip install -r requirements.txt
+```
+
+### วิธีที่ 3: ติดตั้งแบบ Manual
+```bash
+# ติดตั้งแพ็คเกจทีละตัว
+pip install selenium==4.15.2
+pip install webdriver-manager==4.0.1
+pip install pandas==2.1.3
+pip install openpyxl==3.1.2
+pip install pyperclip==1.8.2
+```
+
+## ▶️ การรันโปรแกรม
+
+### สำหรับผู้ใช้ Windows:
+```cmd
+# เปิด Command Prompt หรือ PowerShell
+cd path\to\your\project
+.venv\Scripts\activate
+python fillform.py
+```
+
+### สำหรับผู้ใช้ Mac/Linux:
+```bash
+# เปิด Terminal
+cd /path/to/your/project
+source .venv/bin/activate
+python fillform.py
+```
+
+### หรือรันโดยตรง (ถ้าไม่ใช้ virtual environment):
+```bash
+python fillform.py
+```
+
+## 🔧 การแก้ไขปัญหาการติดตั้ง
+
+### ปัญหา: Python ไม่พบ
+**Windows:**
+```cmd
+# ติดตั้ง Python จาก Microsoft Store หรือ
+py -m pip install -r requirements.txt
+```
+
+**Mac:**
+```bash
+# ติดตั้งผ่าน Homebrew
+brew install python
+```
+
+### ปัญหา: pip ไม่พบ
+```bash
+# อัปเดต pip
+python -m pip install --upgrade pip
+```
+
+### ปัญหา: ChromeDriver
+โปรแกรมจะดาวน์โหลด ChromeDriver อัตโนมัติ แต่ถ้ามีปัญหา:
+1. ตรวจสอบว่าติดตั้ง Chrome แล้ว
+2. ลองรีสตาร์ทโปรแกรม
+3. ตรวจสอบ internet connection
+
+### ปัญหา: Permission Denied (Mac/Linux)
+```bash
+# ให้สิทธิ์รันไฟล์
+chmod +x fillform.py
+```
+
+### ปัญหา: pyperclip บน Linux
+```bash
+# ติดตั้ง clipboard support
+sudo apt-get install xclip  # สำหรับ Ubuntu/Debian
+# หรือ
+sudo yum install xclip      # สำหรับ CentOS/RHEL
+```
+
+## 🧪 ทดสอบการติดตั้ง
+
+รันคำสั่งนี้เพื่อทดสอบว่าติดตั้งสำเร็จ:
+```bash
+python -c "import selenium, webdriver_manager, pandas, pyperclip; print('✅ ติดตั้งสำเร็จ!')"
+```
+
+## 📦 รายการแพ็คเกจที่ติดตั้ง
+
+| แพ็คเกจ | เวอร์ชัน | หน้าที่ |
+|---------|----------|---------|
+| selenium | 4.15.2 | ควบคุมเบราว์เซอร์ |
+| webdriver-manager | 4.0.1 | จัดการ ChromeDriver |
+| pandas | 2.1.3 | จัดการข้อมูล |
+| openpyxl | 3.1.2 | อ่านไฟล์ Excel |
+| pyperclip | 1.8.2 | อ่าน/เขียน clipboard |
 
 ## วิธีการใช้งาน
 
